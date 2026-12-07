@@ -1,212 +1,200 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VIST — Voxel Infinite Sandbox Terra</title>
-  <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#" class="brand">
-        <span class="brand-mark"></span>
-        <span class="brand-name">VIST</span>
-      </a>
-      <nav class="site-nav">
-        <a href="#overview">Overview</a>
-        <a href="#implementation">Status</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#build">Build</a>
-        <a href="#platforms">Platforms</a>
-      </nav>
-    </div>
+  <header class="container">
+    <nav>
+      <ul>
+        <li><strong>VIST</strong></li>
+      </ul>
+      <ul>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#status">Status</a></li>
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#build">Build</a></li>
+        <li><a href="#platforms">Platforms</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <main>
-    <section class="hero" id="overview">
-      <div class="container">
-        <div class="status-badge">
-          <span class="status-dot"></span>
-          <span>Beta status — v0.1.0-beta.1</span>
-        </div>
-        <h1 class="hero-title">Voxel Infinite Sandbox Terra</h1>
-        <p class="hero-lead">
-          A Linux-first C++20 voxel sandbox engine and early playable 3D prototype focused on exploration, construction, and action across a 64-bit coordinate block world.
-        </p>
-        <div class="notice-box">
-          <p>
-            <strong>Engine Preview:</strong> This release is not a feature-complete game. The included client demonstrates terrain rendering and basic first-person movement. Core APIs and world-generation registration are under active development; expect breaking changes and incomplete systems.
-          </p>
-        </div>
-        <div class="hero-actions">
-          <a href="#build" class="btn btn-primary">Build from Source</a>
-          <a href="docs/releases/v0.1.0-beta.1.md" class="btn btn-secondary">Release Notes</a>
-        </div>
+  <main class="container">
+    <section id="overview">
+      <p><mark>Beta status — v0.1.0-beta.1</mark></p>
+      <h1>Voxel Infinite Sandbox Terra</h1>
+      <p>
+        A Linux-first C++20 voxel sandbox engine and early playable 3D prototype focused on exploration, construction, and action across a 64-bit coordinate block world.
+      </p>
+      <blockquote>
+        <strong>Engine Preview:</strong> This release is not a feature-complete game. The included client demonstrates terrain rendering and basic first-person movement. Core APIs and world-generation registration are under active development; expect breaking changes and incomplete systems.
+      </blockquote>
+      <div class="grid">
+        <a href="#build" role="button">Build from Source</a>
+        <a href="docs/releases/v0.1.0-beta.1.md" role="button" class="secondary">Release Notes</a>
       </div>
     </section>
 
-    <section class="section" id="implementation">
-      <div class="container">
-        <h2 class="section-title">Implementation Status</h2>
-        <div class="grid-two">
-          <div class="panel">
-            <h3 class="panel-title">Current Implementation</h3>
-            <ul class="spec-list">
-              <li>Renderer- and platform-independent C++20 Core.</li>
-              <li>16×16×16 chunks addressed via signed 64-bit world coordinates.</li>
-              <li>Chunk-local 16-bit palettes mapping runtime IDs to namespaced block IDs.</li>
-              <li>Deterministic terrain sampling with VIST wide-coordinate gradient noise.</li>
-              <li>Revision-tracked chunk mutations and batched 4096-block replacement.</li>
-              <li>64-bit-safe block raycasting with hit position, entry normal, and distance.</li>
-              <li>Discrete block mining with per-block durability tracking.</li>
-              <li>Parallel CPU meshing with hidden-face culling across loaded neighbors.</li>
-              <li>Player-following 3×3×5 GPU chunk window with Filament OpenGL rendering.</li>
-              <li>MessagePack world metadata and save-before-evict chunk streaming.</li>
-              <li>Camera-relative chunk transforms for precision at large world positions.</li>
-              <li>Task scheduling via VIST oneTBB facade and eight-group chunk scheduler.</li>
-              <li>Lua 5.4 registration APIs for blocks, dimensions, biomes, and ore rules.</li>
-            </ul>
-          </div>
+    <section id="status">
+      <h2>Implementation Status</h2>
+      <div class="grid">
+        <article>
+          <header><strong>Current Implementation</strong></header>
+          <ul>
+            <li>Renderer- and platform-independent C++20 Core.</li>
+            <li>16×16×16 chunks addressed via signed 64-bit world coordinates.</li>
+            <li>Chunk-local 16-bit palettes mapping runtime IDs to namespaced block IDs.</li>
+            <li>Deterministic terrain sampling with VIST wide-coordinate gradient noise.</li>
+            <li>Revision-tracked chunk mutations and batched 4096-block replacement.</li>
+            <li>64-bit-safe block raycasting with hit position, entry normal, and distance.</li>
+            <li>Discrete block mining with per-block durability tracking.</li>
+            <li>Parallel CPU meshing with hidden-face culling across loaded neighbors.</li>
+            <li>Player-following 3×3×5 GPU chunk window with Filament OpenGL rendering.</li>
+            <li>MessagePack world metadata and save-before-evict chunk streaming.</li>
+            <li>Camera-relative chunk transforms for precision at large world positions.</li>
+            <li>Task scheduling via VIST oneTBB facade and eight-group chunk scheduler.</li>
+            <li>Lua 5.4 registration APIs for blocks, dimensions, biomes, and ore rules.</li>
+          </ul>
+        </article>
 
-          <div class="panel panel-muted">
-            <h3 class="panel-title">Not Included Yet</h3>
-            <ul class="spec-list">
-              <li>Region-file compaction, crash recovery, and save-format migration.</li>
-              <li>Asynchronous chunk generation/mesh rebuilds and unbounded GPU render regions.</li>
-              <li>Caves, automatic spatial biome distribution, water, and structures.</li>
-              <li>In-client block placement, crafting, inventory, enemies, and fuel/dash mechanics.</li>
-              <li>Final Jolt Physics integration (currently uses initial voxel AABB controller).</li>
-              <li>Multiplayer, dedicated server, networking, and third-party mod sandbox.</li>
-            </ul>
-            <div class="panel-note">
-              <p>
-                Terrain generates on demand around the player. World metadata and chunks persist under <code>game/tmp</code> before eviction from the 3×3×5 window.
-              </p>
-            </div>
-          </div>
-        </div>
+        <article>
+          <header><strong>Not Included Yet</strong></header>
+          <ul>
+            <li>Region-file compaction, crash recovery, and save-format migration.</li>
+            <li>Asynchronous chunk generation/mesh rebuilds and unbounded GPU render regions.</li>
+            <li>Caves, automatic spatial biome distribution, water, and structures.</li>
+            <li>In-client block placement, crafting, inventory, enemies, and fuel/dash mechanics.</li>
+            <li>Final Jolt Physics integration (currently uses initial voxel AABB controller).</li>
+            <li>Multiplayer, dedicated server, networking, and third-party mod sandbox.</li>
+          </ul>
+          <footer>
+            <small>
+              Terrain generates on demand around the player. World metadata and chunks persist under <code>game/tmp</code> before eviction from the 3×3×5 window.
+            </small>
+          </footer>
+        </article>
       </div>
     </section>
 
-    <section class="section section-alt" id="architecture">
-      <div class="container">
-        <h2 class="section-title">Architecture &amp; Targets</h2>
-        <p class="section-desc">
-          Core does not depend on SDL3 or Filament. Renderer consumes data derived from Core and owns GPU resources, while Client translates physical input into platform-neutral Core input.
-        </p>
+    <section id="architecture">
+      <h2>Architecture &amp; Targets</h2>
+      <p>
+        Core does not depend on SDL3 or Filament. Renderer consumes data derived from Core and owns GPU resources, while Client translates physical input into platform-neutral Core input.
+      </p>
 
-        <div class="table-wrapper">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Target</th>
-                <th>Role</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>vist_core</code></td>
-                <td>Renderer- and platform-independent simulation and world systems</td>
-              </tr>
-              <tr>
-                <td><code>vist_core_tests</code></td>
-                <td>Core unit and regression tests</td>
-              </tr>
-              <tr>
-                <td><code>vist_world_tests</code></td>
-                <td>Terrain, chunk, and player movement tests</td>
-              </tr>
-              <tr>
-                <td><code>vist_world_store_tests</code></td>
-                <td>MessagePack metadata, chunk serialization, custom data, and eviction tests</td>
-              </tr>
-              <tr>
-                <td><code>vist_block_definition_tests</code></td>
-                <td>Block definitions, Lua API, and worldgen-feature registration tests</td>
-              </tr>
-              <tr>
-                <td><code>vist_world_definition_tests</code></td>
-                <td>Dimension and biome definition tests</td>
-              </tr>
-              <tr>
-                <td><code>vist_mesher_tests</code></td>
-                <td>Headless CPU chunk-mesher tests</td>
-              </tr>
-              <tr>
-                <td><code>vist_renderer</code></td>
-                <td>Filament GPU resources, chunk meshes, camera, and presentation</td>
-              </tr>
-              <tr>
-                <td><code>vist_client</code></td>
-                <td>SDL3 desktop window, physical input, graphics settings, and local game loop</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <h3 class="subsection-title">Technology Stack</h3>
-        <div class="table-wrapper">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Component</th>
-                <th>Role</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>C++20 / Xmake</td>
-                <td>Language standard and build system</td>
-              </tr>
-              <tr>
-                <td>SDL3</td>
-                <td>Desktop window and physical input</td>
-              </tr>
-              <tr>
-                <td>VIST Wide Gradient Noise</td>
-                <td>Deterministic terrain sampling at signed 64-bit world coordinates</td>
-              </tr>
-              <tr>
-                <td>nlohmann/json &amp; MessagePack</td>
-                <td>Graphics configuration and binary chunk/metadata persistence</td>
-              </tr>
-              <tr>
-                <td>Filament 1.32.0</td>
-                <td>GPU rendering backend</td>
-              </tr>
-              <tr>
-                <td>Lua 5.4 / sol2</td>
-                <td>Core-owned scripting and definition registration</td>
-              </tr>
-              <tr>
-                <td>oneTBB</td>
-                <td>Task scheduling backend</td>
-              </tr>
-              <tr>
-                <td>spdlog</td>
-                <td>Logging</td>
-              </tr>
-              <tr>
-                <td>Jolt Physics</td>
-                <td>Planned physics backend (not used by current player controller)</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+      <div class="overflow-auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Target</th>
+              <th>Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>vist_core</code></td>
+              <td>Renderer- and platform-independent simulation and world systems</td>
+            </tr>
+            <tr>
+              <td><code>vist_core_tests</code></td>
+              <td>Core unit and regression tests</td>
+            </tr>
+            <tr>
+              <td><code>vist_world_tests</code></td>
+              <td>Terrain, chunk, and player movement tests</td>
+            </tr>
+            <tr>
+              <td><code>vist_world_store_tests</code></td>
+              <td>MessagePack metadata, chunk serialization, custom data, and eviction tests</td>
+            </tr>
+            <tr>
+              <td><code>vist_block_definition_tests</code></td>
+              <td>Block definitions, Lua API, and worldgen-feature registration tests</td>
+            </tr>
+            <tr>
+              <td><code>vist_world_definition_tests</code></td>
+              <td>Dimension and biome definition tests</td>
+            </tr>
+            <tr>
+              <td><code>vist_mesher_tests</code></td>
+              <td>Headless CPU chunk-mesher tests</td>
+            </tr>
+            <tr>
+              <td><code>vist_renderer</code></td>
+              <td>Filament GPU resources, chunk meshes, camera, and presentation</td>
+            </tr>
+            <tr>
+              <td><code>vist_client</code></td>
+              <td>SDL3 desktop window, physical input, graphics settings, and local game loop</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Technology Stack</h3>
+      <div class="overflow-auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>C++20 / Xmake</td>
+              <td>Language standard and build system</td>
+            </tr>
+            <tr>
+              <td>SDL3</td>
+              <td>Desktop window and physical input</td>
+            </tr>
+            <tr>
+              <td>VIST Wide Gradient Noise</td>
+              <td>Deterministic terrain sampling at signed 64-bit world coordinates</td>
+            </tr>
+            <tr>
+              <td>nlohmann/json &amp; MessagePack</td>
+              <td>Graphics configuration and binary chunk/metadata persistence</td>
+            </tr>
+            <tr>
+              <td>Filament 1.32.0</td>
+              <td>GPU rendering backend</td>
+            </tr>
+            <tr>
+              <td>Lua 5.4 / sol2</td>
+              <td>Core-owned scripting and definition registration</td>
+            </tr>
+            <tr>
+              <td>oneTBB</td>
+              <td>Task scheduling backend</td>
+            </tr>
+            <tr>
+              <td>spdlog</td>
+              <td>Logging</td>
+            </tr>
+            <tr>
+              <td>Jolt Physics</td>
+              <td>Planned physics backend (not used by current player controller)</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <section class="section" id="build">
-      <div class="container">
-        <h2 class="section-title">Build on Linux</h2>
-        <p class="section-desc">
-          Install a C++20 compiler, Xmake, and the native development dependencies required by SDL3 and Filament 1.32.0.
-        </p>
+    <section id="build">
+      <h2>Build on Linux</h2>
+      <p>
+        Install a C++20 compiler, Xmake, and the native development dependencies required by SDL3 and Filament 1.32.0.
+      </p>
 
-        <div class="code-group">
-          <div class="code-block">
-            <div class="code-header">Headless Core &amp; Test Suite (No Display Server Required)</div>
-            <pre><code>xmake f -m debug --with_client=n
+      <div class="grid">
+        <article>
+          <header><strong>Headless Core &amp; Test Suite</strong></header>
+          <pre><code>xmake f -m debug --with_client=n
 xmake -y
 xmake run vist_core_tests
 xmake run vist_block_definition_tests
@@ -214,70 +202,58 @@ xmake run vist_world_definition_tests
 xmake run vist_world_tests
 xmake run vist_world_store_tests
 xmake run vist_mesher_tests</code></pre>
-          </div>
+        </article>
 
-          <div class="code-block">
-            <div class="code-header">Desktop Client (Requires Filament 1.32.0 &amp; X11/Wayland)</div>
-            <pre><code>xmake f -m debug --with_client=y
+        <article>
+          <header><strong>Desktop Client</strong></header>
+          <pre><code>xmake f -m debug --with_client=y
 xmake -y
 xmake run vist_client</code></pre>
-          </div>
-        </div>
-
-        <div class="config-note">
-          <h3>Graphics Configuration</h3>
-          <p>
-            Edit <code>config/graphics.json</code> before starting the client to configure window size, frame pacing, render distance, Core worker slots, PBR materials, shadows, SSAO, Bloom, and MSAA presets. See <a href="docs/graphics-settings.md">docs/graphics-settings.md</a> for details.
-          </p>
-        </div>
+        </article>
       </div>
+
+      <p>
+        <strong>Graphics Configuration:</strong> Edit <code>config/graphics.json</code> before starting the client to configure window size, frame pacing, render distance, Core worker slots, PBR materials, shadows, SSAO, Bloom, and MSAA presets. See <a href="docs/graphics-settings.md">docs/graphics-settings.md</a> for details.
+      </p>
     </section>
-
-    <section class="section section-alt" id="platforms">
-      <div class="container">
-        <h2 class="section-title">Platform Support &amp; Releases</h2>
-
-        <div class="table-wrapper">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Platform</th>
-                <th>Current Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Linux x86_64</strong></td>
-                <td>Primary desktop development and release target.</td>
-              </tr>
-              <tr>
-                <td><strong>Linux aarch64</strong></td>
-                <td>Native desktop build and release support is being validated.</td>
-              </tr>
-              <tr>
-                <td><strong>Web / WebAssembly</strong></td>
-                <td>Experimental linked browser client via Emscripten and Filament WebGL. Uses a serial Core scheduler and syncs world files to IndexedDB when IDBFS is available. Not yet a release target.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="doc-links">
-          <a href="docs/platforms/web.md">Web Platform Status</a>
-          <span class="divider">/</span>
-          <a href="docs/releases/v0.1.0-beta.1.md">v0.1.0-beta.1 Release Notes</a>
-          <span class="divider">/</span>
-          <a href="docs/releasing.md">Release Process</a>
-        </div>
+    <section id="platforms">
+      <h2>Platform Support &amp; Releases</h2>
+      <div class="overflow-auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>Current Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Linux x86_64</strong></td>
+              <td>Primary desktop development and release target.</td>
+            </tr>
+            <tr>
+              <td><strong>Linux aarch64</strong></td>
+              <td>Native desktop build and release support is being validated.</td>
+            </tr>
+            <tr>
+              <td><strong>Web / WebAssembly</strong></td>
+              <td>Experimental linked browser client via Emscripten and Filament WebGL. Uses a serial Core scheduler and syncs world files to IndexedDB when IDBFS is available. Not yet a release target.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
+
+      <p>
+        <a href="docs/platforms/web.md">Web Platform Status</a> &middot;
+        <a href="docs/releases/v0.1.0-beta.1.md">v0.1.0-beta.1 Release Notes</a> &middot;
+        <a href="docs/releasing.md">Release Process</a>
+      </p>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>VIST — Voxel Infinite Sandbox Terra (v0.1.0-beta.1)</span>
-      <span>Linux-first C++20 Voxel Sandbox Engine</span>
-    </div>
+  <footer class="container">
+    <hr>
+    <small>VIST — Voxel Infinite Sandbox Terra (v0.1.0-beta.1) &mdash; Linux-first C++20 Voxel Sandbox Engine</small>
   </footer>
 </body>
 </html>
