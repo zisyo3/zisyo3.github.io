@@ -1,0 +1,22 @@
+:root {
+  --pico-font-size: 15px;
+  --pico-border-radius: 4px;
+}
+
+header.container {
+  border-bottom: 1px solid var(--pico-muted-border-color);
+  margin-bottom: 2rem;
+}
+
+section {
+  margin-bottom: 3.5rem;
+}
+
+table td:first-child {
+  width: 30%;
+  white-space: nowrap;
+}
+
+pre code {
+  font-size: 0.85rem;
+}
