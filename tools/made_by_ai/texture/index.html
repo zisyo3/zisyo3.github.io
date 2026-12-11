@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>シームレス・テクスチャラボ（レイヤ＆フィルタ自由構成）</title>
+  <title>シームレス・テクスチャラボ（モジュラー版）</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
-  <h1>シームレス・テクスチャラボ（自由組み合わせ版）</h1>
+  <h1>シームレス・テクスチャラボ</h1>
   <div class="global-controls">
     <label class="size-label">サイズ:
       <select id="canvasSize">
@@ -18,9 +18,10 @@
         <option value="512">512×512</option>
       </select>
     </label>
-    <button id="presetRockBtn">岩肌レシピ</button>
-    <button id="presetWoodBtn">木目風レシピ</button>
-    <button id="presetWaterBtn">水面風レシピ</button>
+    <select id="presetSelect" title="プリセット読込"></select>
+    <button id="exportJsonBtn" title="レシピをJSON保存">レシピ保存</button>
+    <button id="importJsonBtn" title="JSONからレシピ読込">レシピ読込</button>
+    <input type="file" id="importJsonInput" accept=".json" style="display:none;">
     <button class="primary" id="downloadBtn">PNG保存</button>
   </div>
 </header>
@@ -29,7 +30,7 @@
   <!-- 左側：レイヤ＆フィルタスタック -->
   <div class="stack-panel">
     <div class="stack-toolbar">
-      <span class="hint-text">※上から順に処理・合成されます</span>
+      <span class="hint-text">※上から順に処理・合成</span>
       <div class="add-layer-group">
         <button class="primary" id="addLayerBtn">＋ 通常レイヤ</button>
         <button id="addAdjLayerBtn">＋ 調整レイヤ</button>
@@ -53,6 +54,7 @@
   </div>
 </div>
 
-<script src="app.js"></script>
+<!-- ES Modules として読み込み -->
+<script type="module" src="./js/main.js"></script>
 </body>
 </html>
