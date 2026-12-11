@@ -1,6 +1,27 @@
 import { mulberry32, hexToRgb } from './utils.js';
 
 export const GENERATORS = {
+  solidColor: {
+    name: '単色塗りつぶし',
+    defaults: { color: '#ffffff' },
+    params: [
+      { key: 'color', label: '塗りつぶし色', type: 'color' }
+    ],
+    apply(imgData, p) {
+      const { width: w, height: h } = imgData;
+      const c = hexToRgb(p.color);
+      const out = new ImageData(w, h);
+      const dst = out.data;
+      for (let i = 0; i < dst.length; i += 4) {
+        dst[i] = c.r;
+        dst[i + 1] = c.g;
+        dst[i + 2] = c.b;
+        dst[i + 3] = 255;
+      }
+      return out;
+    }
+  },
+
   clouds: {
     name: '雲模様（シームレス）',
     defaults: { seed: 1234, octaves: 6, contrast: 1.4, fg: '#000000', bg: '#ffffff' },
@@ -113,16 +134,17 @@ export const GENERATORS = {
 
   noise: {
     name: 'ノイズ（シームレス）',
-    defaults: { seed: 555, amount: 0.5, monochrome: true },
+    defaults: { seed: 555, amount: 1.0, monochrome: true },
     params: [
       { key: 'seed', label: 'シード値', type: 'number', min: 1, max: 999999 },
-      { key: 'amount', label: '強さ', type: 'range', min: 0.05, max: 1.0, step: 0.05 },
+      { key: 'amount', label: '強さ (1.0=最大512相当)', type: 'range', min: 0.05, max: 2.0, step: 0.05 },
       { key: 'monochrome', label: 'グレースケール', type: 'checkbox' }
     ],
     apply(imgData, p) {
       const { width: w, height: h, data: src } = imgData;
       const rand = mulberry32(Number(p.seed) || 1);
-      const amt = Number(p.amount) * 255;
+      // AzPainterのノイズ量512(-256〜+256)を amount=1.0 で再現
+      const amt = Number(p.amount) * 512;
       const out = new ImageData(new Uint8ClampedArray(src), w, h);
       const dst = out.data;
       for (let i = 0; i < dst.length; i += 4) {
