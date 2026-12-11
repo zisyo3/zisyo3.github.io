@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>シームレス・テクスチャラボ（レイヤ＆フィルタ自由構成）</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>シームレス・テクスチャラボ（自由組み合わせ版）</h1>
+  <div class="global-controls">
+    <label class="size-label">サイズ:
+      <select id="canvasSize">
+        <option value="128">128×128</option>
+        <option value="256" selected>256×256</option>
+        <option value="512">512×512</option>
+      </select>
+    </label>
+    <button id="presetRockBtn">岩肌レシピ</button>
+    <button id="presetWoodBtn">木目風レシピ</button>
+    <button id="presetWaterBtn">水面風レシピ</button>
+    <button class="primary" id="downloadBtn">PNG保存</button>
+  </div>
+</header>
+
+<div class="workspace">
+  <!-- 左側：レイヤ＆フィルタスタック -->
+  <div class="stack-panel">
+    <div class="stack-toolbar">
+      <span class="hint-text">※上から順に処理・合成されます</span>
+      <div class="add-layer-group">
+        <button class="primary" id="addLayerBtn">＋ 通常レイヤ</button>
+        <button id="addAdjLayerBtn">＋ 調整レイヤ</button>
+      </div>
+    </div>
+    <div id="layersContainer" class="layers-container"></div>
+  </div>
+
+  <!-- 右側：プレビュー -->
+  <div class="preview-panel">
+    <div class="preview-top">
+      <div class="canvas-box">
+        <canvas id="mainCanvas" width="256" height="256"></canvas>
+        <span class="caption">単体出力（実寸）</span>
+      </div>
+      <div class="canvas-box tile-wrapper">
+        <div id="tilePreview" class="tile-box"></div>
+        <span class="caption">シームレス・タイルプレビュー（敷き詰め確認）</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
