@@ -3,7 +3,9 @@ import { FILTERS } from './filters.js';
 export const BLEND_MODES = [
   { value: 'source-over', label: '通常' },
   { value: 'multiply', label: '乗算' },
+  { value: 'color-burn', label: '焼き込み' },
   { value: 'screen', label: 'スクリーン' },
+  { value: 'color-dodge', label: '覆い焼き' },
   { value: 'overlay', label: 'オーバーレイ' },
   { value: 'soft-light', label: 'ソフトライト' },
   { value: 'hard-light', label: 'ハードライト' },
@@ -12,6 +14,7 @@ export const BLEND_MODES = [
   { value: 'lighten', label: '比較(明)' },
   { value: 'color', label: 'カラー' }
 ];
+
 
 export const state = {
   layers: []
